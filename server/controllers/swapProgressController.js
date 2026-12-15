@@ -18,8 +18,11 @@ const isParticipant = (swap, userId) => {
     );
 };
 
-const getProgressPercentage = (goals = []) => {
-    if (goals.length === 0) {
+
+const getProgressPercentage = (goals = [], sessionLogs = []) => {
+    const totalItems = goals.length + sessionLogs.length;
+
+    if (totalItems === 0) {
         return 0;
     }
 
@@ -27,10 +30,15 @@ const getProgressPercentage = (goals = []) => {
         goal => goal.completed
     ).length;
 
+    const completedSessions = sessionLogs.filter(
+        log => log.completed
+    ).length;
+
     return Math.round(
-        (completedGoals / goals.length) * 100
+        ((completedGoals + completedSessions) / totalItems) * 100
     );
 };
+
 
 const getAcceptedSwap = async (swapId, userId) => {
     if (!mongoose.Types.ObjectId.isValid(swapId)) {
@@ -98,11 +106,13 @@ const getOrCreateProgress = async (swap) => {
     return progress;
 };
 
+
 const formatProgress = (progress) => {
     const data = progress.toObject();
 
     data.progressPercentage = getProgressPercentage(
-        progress.goals
+        progress.goals,
+        progress.sessionLogs
     );
 
     data.completedGoals = progress.goals.filter(
