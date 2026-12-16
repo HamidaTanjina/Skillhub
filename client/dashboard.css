@@ -1,4 +1,4 @@
-/* ==========================================================================
+﻿/* ==========================================================================
 
    1. REUSABLE DASHBOARD CARD
 
@@ -3146,7 +3146,7 @@ select:focus-visible {
 
 /* ======================================================================
 
-   SKILLHUB DASHBOARD — PROFESSIONAL UI POLISH
+   SKILLHUB DASHBOARD â€” PROFESSIONAL UI POLISH
 
    Appended overrides: preserves existing selectors and theme integration.
 
@@ -4136,7 +4136,7 @@ button,
 }
 
 /* ======================================================================
-   SCREENSHOT-MATCH OVERRIDES — SkillHub dashboard
+   SCREENSHOT-MATCH OVERRIDES â€” SkillHub dashboard
    Keeps the existing theme, HTML IDs, and JavaScript hooks intact.
    ====================================================================== */
 
@@ -4674,7 +4674,7 @@ button,
 }
 
 /* ============================================================
-   SKILLHUB DASHBOARD — REFERENCE-MATCHING SECTION OVERRIDES
+   SKILLHUB DASHBOARD â€” REFERENCE-MATCHING SECTION OVERRIDES
    Appended intentionally so theme.css and sidebar.css stay untouched.
    ============================================================ */
 .learning-progress-card,
@@ -4890,7 +4890,7 @@ button,
 }
 
 /* ==========================================================
-   SKILLHUB DASHBOARD — DARK / LIGHT THEME FIX
+   SKILLHUB DASHBOARD â€” DARK / LIGHT THEME FIX
    Keep this section at the VERY BOTTOM of dashboard.css
    ========================================================== */
 
@@ -6016,3 +6016,47 @@ body.light-theme .dashboard #activityContainer > div {
         gap: 8px;
     }
 }
+
+/* CLEAN LEARNING PROGRESS SUMMARY */
+
+.dashboard .lp-stat-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.lp-exchange-summary {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    padding: 14px 0;
+    margin-bottom: 16px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.lp-exchange-summary > div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+.lp-exchange-summary span {
+    color: var(--text-secondary, var(--text-main));
+    font-size: 13px;
+}
+
+.lp-exchange-summary strong {
+    color: var(--text-main);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+@media (max-width: 600px) {
+    .dashboard .lp-stat-grid,
+    .lp-exchange-summary {
+        grid-template-columns: 1fr;
+    }
+}
+
+
