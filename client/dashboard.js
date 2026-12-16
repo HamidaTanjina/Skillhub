@@ -1628,17 +1628,27 @@ async function loadLearningProgress(swaps) {
 
     if (!acceptedSwaps.length) {
         container.innerHTML = `
-            <p class="learning-progress-empty">
-                No accepted skill exchanges yet. Accept a request
-                to start tracking your learning goals.
-            </p>`;
+            <div class="lp-empty-state">
+                <div class="lp-empty-icon">
+                    <i class="fa-solid fa-bullseye"></i>
+                </div>
+                <h3>Your learning journey starts here</h3>
+                <p>
+                    Accept a skill exchange request to start tracking
+                    your goals and learning progress.
+                </p>
+                <a href="request.html" class="lp-empty-link">
+                    View Requests <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>`;
         return;
     }
 
     container.innerHTML = `
-        <p class="learning-progress-empty">
+        <div class="lp-loading">
+            <i class="fa-solid fa-circle-notch fa-spin"></i>
             Loading your learning progress...
-        </p>`;
+        </div>`;
 
     const results = await Promise.allSettled(
         acceptedSwaps.map(async swap => {
@@ -1652,7 +1662,9 @@ async function loadLearningProgress(swaps) {
             );
 
             if (!response.ok) {
-                throw new Error(`Could not load progress for swap ${swap._id}`);
+                throw new Error(
+                    `Could not load progress for swap ${swap._id}`
+                );
             }
 
             const data = await response.json();
@@ -1670,148 +1682,427 @@ async function loadLearningProgress(swaps) {
 
     if (!cards.length) {
         container.innerHTML = `
-            <p class="learning-progress-empty">
-                Progress could not be loaded. Please refresh and try again.
-            </p>`;
+            <div class="lp-empty-state">
+                <div class="lp-empty-icon">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                </div>
+                <h3>Progress unavailable</h3>
+                <p>
+                    We couldn't load your learning progress.
+                    Please refresh and try again.
+                </p>
+            </div>`;
         return;
     }
 
-    container.innerHTML = cards.map(({ swap, progress }) => {
-        const currentUser = getCachedUser() || {};
-        const currentUserId = String(
-            currentUser._id || currentUser.id || ""
-        );
+    // Calculate dashboard-wide statistics.
+    const totalGoals = cards.reduce(
+        (sum, item) => sum +
+            (Array.isArray(item.progress.goals)
+                ? item.progress.goals.length
+                : 0),
+        0
+    );
 
-        const senderId = String(
-            swap.sender?._id || swap.sender || ""
-        );
+    const completedGoalsTotal = cards.reduce(
+        (sum, item) => sum +
+            (Array.isArray(item.progress.goals)
+                ? item.progress.goals.filter(goal => goal.completed).length
+                : 0),
+        0
+    );
 
-        const receiverId = String(
-            swap.receiver?._id || swap.receiver || ""
-        );
+    const totalLogs = cards.reduce(
+        (sum, item) => sum +
+            (Array.isArray(item.progress.sessionLogs)
+                ? item.progress.sessionLogs.length
+                : 0),
+        0
+    );
 
-        const partner =
-            senderId === currentUserId
-                ? swap.receiver
-                : swap.sender;
+    const completedLogsTotal = cards.reduce(
+        (sum, item) => sum +
+            (Array.isArray(item.progress.sessionLogs)
+                ? item.progress.sessionLogs.filter(log => log.completed).length
+                : 0),
+        0
+    );
 
-        const partnerName =
-            typeof partner === "object"
-                ? partner?.name || "SkillHub partner"
-                : "SkillHub partner";
+    const averageProgress = Math.round(
+        cards.reduce(
+            (sum, item) =>
+                sum + Math.max(
+                    0,
+                    Math.min(
+                        100,
+                        Number(item.progress.progressPercentage) || 0
+                    )
+                ),
+            0
+        ) / cards.length
+    );
 
-        const goals = Array.isArray(progress.goals)
-            ? progress.goals
-            : [];
+    const currentUser = getCachedUser() || {};
+    const currentUserId = String(
+        currentUser._id || currentUser.id || ""
+    );
 
-        const logs = Array.isArray(progress.sessionLogs)
-            ? progress.sessionLogs
-            : [];
+    container.innerHTML = `
+        <div class="lp-dashboard-overview">
 
-        const percentage = Math.max(
-            0,
-            Math.min(100, Number(progress.progressPercentage) || 0)
-        );
+            <div class="lp-overview-main">
+                <div class="lp-overview-copy">
+                    <span class="lp-eyebrow">
+                        <i class="fa-solid fa-chart-line"></i>
+                        YOUR LEARNING JOURNEY
+                    </span>
 
-        const completedGoals = goals.filter(goal => goal.completed).length;
-        const completedLogs = logs.filter(log => log.completed).length;
+                    <h3>Keep growing, one goal at a time.</h3>
 
-        return `
-            <article class="learning-progress-item"
-                     data-progress-swap="${escapeHtml(swap._id)}">
-
-                <div class="learning-progress-heading">
-                    <div>
-                        <h3>${escapeHtml(swap.teachSkill || "Skill exchange")}
-                            ↔ ${escapeHtml(swap.learnSkill || "Learning")}</h3>
-                        <p>Learning with ${escapeHtml(partnerName)}</p>
-                    </div>
-
-                    <strong>${percentage}%</strong>
+                    <p>
+                        Track your achievements and stay consistent
+                        with your skill exchanges.
+                    </p>
                 </div>
 
-                <div class="learning-progress-track">
-                    <div class="learning-progress-fill"
-                         style="width:${percentage}%"></div>
-                </div>
-
-                <p class="learning-progress-summary">
-                    Goals completed: ${completedGoals}/${goals.length}
-                    <span>·</span>
-                    Sessions completed: ${completedLogs}/${logs.length}
-                </p>
-
-                <div class="learning-progress-subsection">
-                    <h4>Learning goals</h4>
-
-                    ${goals.length ? goals.map(goal => `
-                        <label class="learning-progress-goal">
-                            <input type="checkbox"
-                                   data-goal-toggle="${escapeHtml(goal._id)}"
-                                   ${goal.completed ? "checked" : ""}>
-                            <span>${escapeHtml(goal.title)}</span>
-                        </label>
-                        ${goal.description ? `
-                            <p class="learning-progress-note">
-                                ${escapeHtml(goal.description)}
-                            </p>` : ""}
-                    `).join("") : `
-                        <p class="learning-progress-empty">
-                            No goals added yet.
-                        </p>`}
-
-                    <form data-goal-form="${escapeHtml(swap._id)}"
-                          class="learning-progress-form">
-                        <input name="title"
-                               type="text"
-                               maxlength="150"
-                               placeholder="New learning goal"
-                               required>
-                        <input name="description"
-                               type="text"
-                               maxlength="500"
-                               placeholder="Description (optional)">
-                        <button type="submit">Add goal</button>
-                    </form>
-                </div>
-
-                <div class="learning-progress-subsection">
-                    <h4>Session log</h4>
-
-                    ${logs.length ? logs.map(log => `
-                        <div class="learning-progress-log">
-                            <label>
-                                <input type="checkbox"
-                                       data-log-toggle="${escapeHtml(log._id)}"
-                                       ${log.completed ? "checked" : ""}>
-                                <strong>${escapeHtml(log.title)}</strong>
-                            </label>
-                            ${log.notes ? `
-                                <p class="learning-progress-note">
-                                    ${escapeHtml(log.notes)}
-                                </p>` : ""}
+                <div class="lp-overall-progress">
+                    <div class="lp-progress-ring"
+                         style="--lp-progress:${averageProgress}%">
+                        <div class="lp-progress-ring-inner">
+                            <strong>${averageProgress}%</strong>
+                            <span>Average</span>
                         </div>
-                    `).join("") : `
-                        <p class="learning-progress-empty">
-                            No practice sessions logged yet.
-                        </p>`}
-
-                    <form data-log-form="${escapeHtml(swap._id)}"
-                          class="learning-progress-form">
-                        <input name="title"
-                               type="text"
-                               maxlength="150"
-                               placeholder="Session title"
-                               required>
-                        <input name="notes"
-                               type="text"
-                               maxlength="1000"
-                               placeholder="What did you practise?">
-                        <button type="submit">Add log</button>
-                    </form>
+                    </div>
                 </div>
-            </article>`;
-    }).join("");
+            </div>
+
+            <div class="lp-stat-grid">
+
+                <div class="lp-stat-card">
+                    <div class="lp-stat-icon lp-icon-blue">
+                        <i class="fa-solid fa-handshake"></i>
+                    </div>
+                    <div>
+                        <strong>${cards.length}</strong>
+                        <span>Active exchanges</span>
+                    </div>
+                </div>
+
+                <div class="lp-stat-card">
+                    <div class="lp-stat-icon lp-icon-green">
+                        <i class="fa-solid fa-bullseye"></i>
+                    </div>
+                    <div>
+                        <strong>${completedGoalsTotal}/${totalGoals}</strong>
+                        <span>Goals completed</span>
+                    </div>
+                </div>
+
+                <div class="lp-stat-card">
+                    <div class="lp-stat-icon lp-icon-purple">
+                        <i class="fa-solid fa-book-open"></i>
+                    </div>
+                    <div>
+                        <strong>${completedLogsTotal}/${totalLogs}</strong>
+                        <span>Sessions completed</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="lp-exchanges-heading">
+            <div>
+                <span class="lp-eyebrow">YOUR ACTIVITY</span>
+                <h3>Learning exchanges</h3>
+                <p>Manage your goals and practice sessions.</p>
+            </div>
+
+            <span class="lp-exchange-count">
+                ${cards.length} ${cards.length === 1 ? "exchange" : "exchanges"}
+            </span>
+        </div>
+
+        <div class="lp-exchange-list">
+            ${cards.map(({ swap, progress }) => {
+                const senderId = String(
+                    swap.sender?._id || swap.sender || ""
+                );
+
+                const partner =
+                    senderId === currentUserId
+                        ? swap.receiver
+                        : swap.sender;
+
+                const partnerName =
+                    typeof partner === "object"
+                        ? partner?.name || "SkillHub partner"
+                        : "SkillHub partner";
+
+                const goals = Array.isArray(progress.goals)
+                    ? progress.goals
+                    : [];
+
+                const logs = Array.isArray(progress.sessionLogs)
+                    ? progress.sessionLogs
+                    : [];
+
+                const percentage = Math.max(
+                    0,
+                    Math.min(
+                        100,
+                        Number(progress.progressPercentage) || 0
+                    )
+                );
+
+                const completedGoals = goals.filter(
+                    goal => goal.completed
+                ).length;
+
+                const completedLogs = logs.filter(
+                    log => log.completed
+                ).length;
+
+                const goalPercentage = goals.length
+                    ? Math.round(completedGoals / goals.length * 100)
+                    : 0;
+
+                const sessionPercentage = logs.length
+                    ? Math.round(completedLogs / logs.length * 100)
+                    : 0;
+
+                return `
+                    <article class="learning-progress-item lp-exchange-card"
+                             data-progress-swap="${escapeHtml(swap._id)}">
+
+                        <div class="lp-exchange-header">
+
+                            <div class="lp-exchange-identity">
+                                <div class="lp-exchange-icon">
+                                    <i class="fa-solid fa-graduation-cap"></i>
+                                </div>
+
+                                <div>
+                                    <span class="lp-card-label">
+                                        SKILL EXCHANGE
+                                    </span>
+
+                                    <h3>
+                                        ${escapeHtml(swap.teachSkill || "Skill exchange")}
+                                        <span class="lp-exchange-arrow">↔</span>
+                                        ${escapeHtml(swap.learnSkill || "Learning")}
+                                    </h3>
+
+                                    <p>
+                                        <i class="fa-regular fa-user"></i>
+                                        Learning with
+                                        <strong>${escapeHtml(partnerName)}</strong>
+                                    </p>
+                                </div>
+                            </div>
+
+                            <span class="lp-percentage-badge">
+                                ${percentage}% complete
+                            </span>
+
+                        </div>
+
+                        <div class="lp-progress-area">
+                            <div class="lp-progress-labels">
+                                <span>Overall progress</span>
+                                <strong>${percentage}%</strong>
+                            </div>
+
+                            <div class="learning-progress-track lp-progress-track">
+                                <div class="learning-progress-fill lp-progress-fill"
+                                     style="width:${percentage}%"></div>
+                            </div>
+
+                            <div class="lp-progress-breakdown">
+                                <span>
+                                    <i class="fa-solid fa-check-circle"></i>
+                                    ${completedGoals} of ${goals.length} goals
+                                </span>
+
+                                <span>
+                                    <i class="fa-solid fa-book-open"></i>
+                                    ${completedLogs} of ${logs.length} sessions
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="lp-content-grid">
+
+                            <!-- LEARNING GOALS -->
+                            <section class="learning-progress-subsection lp-panel">
+
+                                <div class="lp-panel-heading">
+                                    <div class="lp-panel-icon lp-goal-icon">
+                                        <i class="fa-solid fa-bullseye"></i>
+                                    </div>
+
+                                    <div>
+                                        <h4>Learning goals</h4>
+                                        <p>Define what you want to achieve.</p>
+                                    </div>
+
+                                    <span class="lp-panel-count">
+                                        ${completedGoals}/${goals.length}
+                                    </span>
+                                </div>
+
+                                <div class="lp-mini-progress">
+                                    <div style="width:${goalPercentage}%"></div>
+                                </div>
+
+                                <div class="lp-item-list">
+                                    ${goals.length ? goals.map(goal => `
+                                        <div class="lp-goal-row">
+                                            <label class="learning-progress-goal lp-check-row">
+                                                <input
+                                                    type="checkbox"
+                                                    data-goal-toggle="${escapeHtml(goal._id)}"
+                                                    ${goal.completed ? "checked" : ""}>
+
+                                                <span class="lp-check-content">
+                                                    <strong>${escapeHtml(goal.title)}</strong>
+                                                    <small>
+                                                        ${goal.completed ? "Completed" : "In progress"}
+                                                    </small>
+                                                </span>
+                                            </label>
+
+                                            ${goal.description ? `
+                                                <p class="learning-progress-note lp-item-note">
+                                                    ${escapeHtml(goal.description)}
+                                                </p>
+                                            ` : ""}
+                                        </div>
+                                    `).join("") : `
+                                        <div class="lp-no-items">
+                                            <i class="fa-regular fa-clipboard"></i>
+                                            <span>No learning goals yet.</span>
+                                        </div>
+                                    `}
+                                </div>
+
+                                <form data-goal-form="${escapeHtml(swap._id)}"
+                                      class="learning-progress-form lp-form">
+
+                                    <div class="lp-form-heading">
+                                        <i class="fa-solid fa-plus"></i>
+                                        Add a new goal
+                                    </div>
+
+                                    <input
+                                        name="title"
+                                        type="text"
+                                        maxlength="150"
+                                        placeholder="What do you want to learn?"
+                                        required>
+
+                                    <input
+                                        name="description"
+                                        type="text"
+                                        maxlength="500"
+                                        placeholder="Add a short description (optional)">
+
+                                    <button type="submit">
+                                        <i class="fa-solid fa-plus"></i>
+                                        Add goal
+                                    </button>
+                                </form>
+
+                            </section>
+
+                            <!-- SESSION HISTORY -->
+                            <section class="learning-progress-subsection lp-panel">
+
+                                <div class="lp-panel-heading">
+                                    <div class="lp-panel-icon lp-session-icon">
+                                        <i class="fa-solid fa-book-open"></i>
+                                    </div>
+
+                                    <div>
+                                        <h4>Session history</h4>
+                                        <p>Record your practice activities.</p>
+                                    </div>
+
+                                    <span class="lp-panel-count">
+                                        ${completedLogs}/${logs.length}
+                                    </span>
+                                </div>
+
+                                <div class="lp-mini-progress lp-session-progress">
+                                    <div style="width:${sessionPercentage}%"></div>
+                                </div>
+
+                                <div class="lp-item-list">
+                                    ${logs.length ? logs.map(log => `
+                                        <div class="lp-session-row">
+                                            <label class="learning-progress-log lp-check-row">
+                                                <input
+                                                    type="checkbox"
+                                                    data-log-toggle="${escapeHtml(log._id)}"
+                                                    ${log.completed ? "checked" : ""}>
+
+                                                <span class="lp-check-content">
+                                                    <strong>${escapeHtml(log.title)}</strong>
+                                                    <small>
+                                                        ${log.completed ? "Completed" : "In progress"}
+                                                    </small>
+                                                </span>
+                                            </label>
+
+                                            ${log.notes ? `
+                                                <p class="learning-progress-note lp-item-note">
+                                                    ${escapeHtml(log.notes)}
+                                                </p>
+                                            ` : ""}
+                                        </div>
+                                    `).join("") : `
+                                        <div class="lp-no-items">
+                                            <i class="fa-regular fa-calendar"></i>
+                                            <span>No practice sessions logged yet.</span>
+                                        </div>
+                                    `}
+                                </div>
+
+                                <form data-log-form="${escapeHtml(swap._id)}"
+                                      class="learning-progress-form lp-form">
+
+                                    <div class="lp-form-heading">
+                                        <i class="fa-solid fa-plus"></i>
+                                        Record a practice session
+                                    </div>
+
+                                    <input
+                                        name="title"
+                                        type="text"
+                                        maxlength="150"
+                                        placeholder="Session title"
+                                        required>
+
+                                    <input
+                                        name="notes"
+                                        type="text"
+                                        maxlength="1000"
+                                        placeholder="What did you practise?">
+
+                                    <button type="submit">
+                                        <i class="fa-solid fa-plus"></i>
+                                        Add session
+                                    </button>
+                                </form>
+
+                            </section>
+
+                        </div>
+                    </article>
+                `;
+            }).join("")}
+        </div>
+    `;
 
     // Show errors for individual swaps without hiding working cards.
     const failedCount = results.filter(
@@ -1823,13 +2114,14 @@ async function loadLearningProgress(swaps) {
             "beforeend",
             `<p class="learning-progress-empty">
                 Progress could not be loaded for ${failedCount}
-                exchange(s). Check the browser console for details.
+                exchange(s). Please try again.
             </p>`
         );
     }
 
     setupLearningProgressActions();
 }
+
 
 
 /* ======================================================
