@@ -5156,3 +5156,64 @@ body.light-theme .dashboard select {
 .dashboard .review-text {
     color: var(--text-muted);
 }
+
+/* ==========================================================
+   FIX: SUGGESTED MATCHES + RECENT ACTIVITY DARK THEME
+   ========================================================== */
+
+/* Suggested Matches - View buttons */
+.dashboard #matchesContainer button {
+    background: var(--bg-inner) !important;
+    color: var(--accent-blue) !important;
+    border: 1px solid var(--border-color) !important;
+    border-radius: 9px;
+    font-weight: 650;
+}
+
+.dashboard #matchesContainer button:hover {
+    background: var(--bg-card) !important;
+    color: var(--accent-blue) !important;
+    border-color: var(--accent-blue) !important;
+}
+
+/* Recent Activity - card backgrounds */
+.dashboard #activityContainer > div {
+    background: var(--bg-inner) !important;
+    color: var(--text-main) !important;
+    border: 1px solid var(--border-color) !important;
+    border-radius: 12px;
+}
+
+/* Recent Activity - icon background */
+.dashboard #activityContainer > div > i {
+    background: var(--bg-card) !important;
+    color: var(--accent-blue) !important;
+}
+
+/* Recent Activity - primary text */
+.dashboard #activityContainer > div > div {
+    color: var(--text-main) !important;
+}
+
+/* Recent Activity - secondary text */
+.dashboard #activityContainer > div p,
+.dashboard #activityContainer > div small {
+    color: var(--text-muted) !important;
+}
+
+/* Preserve status emphasis */
+.dashboard #activityContainer > div strong,
+.dashboard #activityContainer > div .status {
+    color: var(--accent-blue);
+}
+
+/* Keep both sections consistent in light theme too */
+body.light-theme .dashboard #matchesContainer button {
+    background: var(--bg-inner) !important;
+    color: var(--accent-blue) !important;
+}
+
+body.light-theme .dashboard #activityContainer > div {
+    background: var(--bg-inner) !important;
+    color: var(--text-main) !important;
+}
