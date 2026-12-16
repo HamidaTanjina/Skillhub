@@ -5043,3 +5043,116 @@ body.light-theme .dashboard select {
         scroll-behavior: auto !important;
     }
 }
+
+/* ==========================================================
+   FINAL DARK / LIGHT THEME CONSISTENCY FIX
+   Add at the very bottom of dashboard.css.
+   Does not modify theme.css or JavaScript.
+   ========================================================== */
+
+/* Suggested match buttons */
+.dashboard #matchesContainer > div[id^="suggested-user-"] button {
+    background: var(--bg-inner);
+    color: var(--accent-blue);
+    border: 1px solid var(--border-color);
+}
+
+.dashboard #matchesContainer > div[id^="suggested-user-"] button:hover {
+    background: var(--bg-card);
+    border-color: var(--accent-blue);
+    color: var(--accent-blue);
+}
+
+/* Activity icon backgrounds */
+.dashboard #activityContainer > div > i {
+    background: var(--bg-inner);
+    color: var(--accent-blue);
+}
+
+/* Learning progress subsection surfaces */
+.dashboard .learning-progress-subsection {
+    background: var(--bg-inner);
+    color: var(--text-main);
+    border-color: var(--border-color);
+}
+
+/* Learning progress percentage badge */
+.dashboard .learning-progress-heading > strong {
+    background: var(--bg-inner);
+    color: var(--accent-blue);
+    border: 1px solid var(--border-color);
+}
+
+/* Learning progress form */
+.dashboard .learning-progress-form input {
+    background: var(--bg-input);
+    color: var(--text-main);
+    border-color: var(--border-color);
+}
+
+.dashboard .learning-progress-form input::placeholder {
+    color: var(--text-muted);
+}
+
+.dashboard .learning-progress-form button {
+    background: var(--accent-blue);
+    color: #fff;
+    border: 1px solid var(--accent-blue);
+}
+
+.dashboard .learning-progress-form button:hover {
+    filter: brightness(1.08);
+}
+
+/* Learning progress text */
+.dashboard .learning-progress-heading p,
+.dashboard .learning-progress-summary,
+.dashboard .learning-progress-note,
+.dashboard .learning-progress-empty {
+    color: var(--text-muted);
+}
+
+/* Progress tracks */
+.dashboard .learning-progress-track,
+.dashboard .progress {
+    background: var(--bg-inner);
+}
+
+/* Review items */
+.dashboard .review-item {
+    background: var(--bg-inner);
+    color: var(--text-main);
+    border-color: var(--border-color);
+}
+
+/* All dashboard controls */
+.dashboard input,
+.dashboard textarea,
+.dashboard select {
+    background: var(--bg-input);
+    color: var(--text-main);
+    border-color: var(--border-color);
+}
+
+.dashboard input:focus,
+.dashboard textarea:focus,
+.dashboard select:focus {
+    border-color: var(--accent-blue);
+}
+
+/* Modal consistency */
+.dashboard .profile-modal-content,
+.profile-modal-content {
+    background: var(--bg-card);
+    color: var(--text-main);
+    border-color: var(--border-color);
+}
+
+/* Keep muted text readable */
+.dashboard .profile-email,
+.dashboard .profile-location,
+.dashboard .bio-text,
+.dashboard .activity-time,
+.dashboard .review-text {
+    color: var(--text-muted);
+}
