@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SkillHub | Learning History</title>
+
+    <link rel="stylesheet" href="theme.css">
+    <link rel="stylesheet" href="history.css">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script src="theme.js" defer></script>
+</head>
+
+<body>
+    <main class="history-page">
+
+        <header class="history-topbar">
+            <button class="history-back-btn"
+                    type="button"
+                    onclick="location.href='dashboard.html'">
+                <i class="fa-solid fa-arrow-left"></i>
+                Back to Dashboard
+            </button>
+
+            <div class="history-brand">
+                <i class="fa-solid fa-graduation-cap"></i>
+                SkillHub
+            </div>
+        </header>
+
+        <section class="history-intro">
+            <span class="history-eyebrow">YOUR LEARNING JOURNEY</span>
+
+            <h1>
+                <i class="fa-solid fa-clock-rotate-left"></i>
+                Learning History
+            </h1>
+
+            <p>
+                Review your completed skill exchanges, learning goals,
+                practice sessions and feedback.
+            </p>
+        </section>
+
+        <section class="history-summary" id="historySummary">
+            <div class="history-summary-card">
+                <span>Completed Exchanges</span>
+                <strong id="historyTotal">—</strong>
+            </div>
+
+            <div class="history-summary-card">
+                <span>Completed Goals</span>
+                <strong id="historyGoals">—</strong>
+            </div>
+
+            <div class="history-summary-card">
+                <span>Completed Sessions</span>
+                <strong id="historySessions">—</strong>
+            </div>
+        </section>
+
+        <section class="history-content">
+            <div class="history-section-heading">
+                <div>
+                    <h2>Completed Exchanges</h2>
+                    <p>Your saved exchange progress and feedback.</p>
+                </div>
+            </div>
+
+            <div id="historyContainer">
+                <div class="history-state">
+                    <i class="fa-solid fa-spinner fa-spin"></i>
+                    <p>Loading your learning history...</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="history.js"></script>
+</body>
+</html>

@@ -1818,9 +1818,19 @@ async function loadLearningProgress(swaps) {
                 <p>Manage your goals and practice sessions.</p>
             </div>
 
-            <span class="lp-exchange-count">
-                ${cards.length} ${cards.length === 1 ? "exchange" : "exchanges"}
-            </span>
+                        <div class="lp-heading-actions">
+                <button
+                    type="button"
+                    class="lp-history-btn"
+                    onclick="window.location.href='history.html'">
+                    <i class="fa-solid fa-clock-rotate-left"></i>
+                    View History
+                </button>
+
+                <span class="lp-exchange-count">
+                    ${cards.length} ${cards.length === 1 ? "exchange" : "exchanges"}
+                </span>
+            </div>
         </div>
 
         <div class="lp-exchange-list">
@@ -1847,7 +1857,13 @@ async function loadLearningProgress(swaps) {
                     ? progress.sessionLogs
                     : [];
 
-               
+                const percentage = Math.max(
+                    0,
+                    Math.min(
+                        100,
+                        Number(progress.progressPercentage) || 0
+                    )
+                );
 
                 const completedGoals = goals.filter(
                     goal => goal.completed
@@ -1856,6 +1872,14 @@ async function loadLearningProgress(swaps) {
                 const completedLogs = logs.filter(
                     log => log.completed
                 ).length;
+
+                const goalPercentage = goals.length
+                    ? Math.round(completedGoals / goals.length * 100)
+                    : 0;
+
+                const sessionPercentage = logs.length
+                    ? Math.round(completedLogs / logs.length * 100)
+                    : 0;
 
                 return `
                     <article class="learning-progress-item lp-exchange-card"
@@ -1887,8 +1911,34 @@ async function loadLearningProgress(swaps) {
                                 </div>
                             </div>
 
-                        
+                            <span class="lp-percentage-badge">
+                                ${percentage}% complete
+                            </span>
 
+                        </div>
+
+                        <div class="lp-progress-area">
+                            <div class="lp-progress-labels">
+                                <span>Overall progress</span>
+                                <strong>${percentage}%</strong>
+                            </div>
+
+                            <div class="learning-progress-track lp-progress-track">
+                                <div class="learning-progress-fill lp-progress-fill"
+                                     style="width:${percentage}%"></div>
+                            </div>
+
+                            <div class="lp-progress-breakdown">
+                                <span>
+                                    <i class="fa-solid fa-check-circle"></i>
+                                    ${completedGoals} of ${goals.length} goals
+                                </span>
+
+                                <span>
+                                    <i class="fa-solid fa-book-open"></i>
+                                    ${completedLogs} of ${logs.length} sessions
+                                </span>
+                            </div>
                         </div>
 
                         <div class="lp-content-grid">
@@ -1909,6 +1959,10 @@ async function loadLearningProgress(swaps) {
                                     <span class="lp-panel-count">
                                         ${completedGoals}/${goals.length}
                                     </span>
+                                </div>
+
+                                <div class="lp-mini-progress">
+                                    <div style="width:${goalPercentage}%"></div>
                                 </div>
 
                                 <div class="lp-item-list">
@@ -1989,6 +2043,9 @@ async function loadLearningProgress(swaps) {
                                     </span>
                                 </div>
 
+                                <div class="lp-mini-progress lp-session-progress">
+                                    <div style="width:${sessionPercentage}%"></div>
+                                </div>
 
                                 <div class="lp-item-list">
                                     ${logs.length ? logs.map(log => `

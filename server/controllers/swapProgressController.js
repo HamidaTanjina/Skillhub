@@ -40,31 +40,25 @@ const getProgressPercentage = (goals = [], sessionLogs = []) => {
 };
 
 
-const getAcceptedSwap = async (swapId, userId) => {
+const getAcceptedSwap = async (swapId, userId, allowCompleted = false) => {
     if (!mongoose.Types.ObjectId.isValid(swapId)) {
-        return {
-            error: "Invalid swap ID.",
-            status: 400
-        };
+        return { error: "Invalid swap ID.", status: 400 };
     }
 
     const swap = await SwapRequest.findById(swapId);
 
     if (!swap) {
-        return {
-            error: "Swap request not found.",
-            status: 404
-        };
+        return { error: "Swap request not found.", status: 404 };
     }
 
     if (!isParticipant(swap, userId)) {
-        return {
-            error: "You are not a participant in this swap.",
-            status: 403
-        };
+        return { error: "You are not a participant in this swap.", status: 403 };
     }
 
-    if (swap.status !== "Accepted") {
+    const isAccepted = swap.status === "Accepted";
+    const isCompleted = swap.status === "Completed";
+
+    if (!isAccepted && !(allowCompleted && isCompleted)) {
         return {
             error: "Progress tracking is available only for accepted swaps.",
             status: 400
@@ -137,9 +131,10 @@ const formatProgress = (progress) => {
 exports.getSwapProgress = async (req, res) => {
     try {
         const result = await getAcceptedSwap(
-            req.params.id,
-            getUserId(req)
-        );
+    req.params.id,
+    getUserId(req),
+    true
+);
 
         if (result.error) {
             return res.status(result.status).json({

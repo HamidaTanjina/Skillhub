@@ -1,4 +1,4 @@
-/* ==========================================================================
+﻿/* ==========================================================================
 
    1. REUSABLE DASHBOARD CARD
 
@@ -6015,4 +6015,35 @@ body.light-theme .dashboard #activityContainer > div {
     .dashboard .lp-progress-breakdown {
         gap: 8px;
     }
+}
+/* View History button beside Learning Exchanges */
+
+.dashboard .lp-heading-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+.dashboard .lp-history-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 8px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 9px;
+    background: var(--bg-inner);
+    color: var(--primary);
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.dashboard .lp-history-btn:hover {
+    border-color: var(--primary);
+    transform: translateY(-1px);
 }
