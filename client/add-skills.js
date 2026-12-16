@@ -41,25 +41,12 @@ const categories = {
 // ======================================================
 // Makes HTML, html, Html and hTmL the same skill
 // ======================================================
-
 function normalizeSkill(skill) {
-
-    return skill
+    return String(skill || "")
         .trim()
         .toLowerCase()
         .replace(/\s+/g, " ");
-
 }
-
-
-// ======================================================
-// Get Canonical Skill Name
-// ======================================================
-// Example:
-// html -> HTML
-// javascript -> JavaScript
-// ui design -> UI Design
-// ======================================================
 
 function getCanonicalSkill(skill) {
 
@@ -102,7 +89,24 @@ function skillExists(skill, skillArray) {
     );
 
 }
+function removeDuplicateSkills(skills) {
+    const unique = new Map();
 
+    skills.forEach(skill => {
+        const cleaned = String(skill || "").trim();
+
+        if (!cleaned) return;
+
+        const canonical = getCanonicalSkill(cleaned);
+        const normalized = normalizeSkill(canonical);
+
+        if (!unique.has(normalized)) {
+            unique.set(normalized, canonical);
+        }
+    });
+
+    return [...unique.values()];
+}
 
 // ======================================================
 // Load Existing Skills
@@ -764,6 +768,16 @@ const saveSkillsBtn = document.getElementById("saveSkillsBtn");
 if (saveSkillsBtn) {
     saveSkillsBtn.addEventListener("click", async () => {
         try {
+            teachSkills = removeDuplicateSkills(teachSkills);
+learnSkills = removeDuplicateSkills(learnSkills);
+
+if (teachSkills.length > 10 || learnSkills.length > 10) {
+    alert("Maximum 10 skills allowed in each section.");
+    return;
+}
+
+renderTeach();
+renderLearn();
             saveSkillsBtn.disabled = true;
             saveSkillsBtn.innerHTML = `
                 <i class="fa-solid fa-spinner fa-spin"></i>

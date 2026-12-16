@@ -1,4 +1,4 @@
-﻿const token =
+const token =
     localStorage.getItem("token");
 
 const API_BASE_URL =
@@ -1052,7 +1052,7 @@ const teachList =
                                     font-weight:700;
                                     margin-left:4px;
                                 "
-                              >âœ“ Verified</span>`
+                              >✓ Verified</span>`
                             : ""
                     }
                 </span>
@@ -1234,7 +1234,7 @@ const teachList =
                                 color:#60a5fa;
                             ">
 
-                                ${matchLabel} Â· ${Number(item.score || 0).toFixed(0)}% match
+                                ${matchLabel} · ${Number(item.score || 0).toFixed(0)}% match
 
                             </div>
 
@@ -1611,7 +1611,7 @@ function openRequests(
 }
 
 /* ======================================================
-   LEARNING PROGRESS â€” DASHBOARD
+   LEARNING PROGRESS — DASHBOARD
 ====================================================== */
 
 async function loadLearningProgress(swaps) {
@@ -1749,49 +1749,67 @@ async function loadLearningProgress(swaps) {
 
     container.innerHTML = `
         <div class="lp-dashboard-overview">
-    <div class="lp-overview-main">
-        <div class="lp-overview-copy">
-            <span class="lp-eyebrow">
-                <i class="fa-solid fa-chart-line"></i>
-                LEARNING OVERVIEW
-            </span>
-            <h3>Your learning progress</h3>
-            <p>Keep track of your goals and practice sessions.</p>
-        </div>
 
-        <div class="lp-overall-progress">
-            <div class="lp-progress-ring"
-                 style="--lp-progress:${averageProgress}%">
-                <div class="lp-progress-ring-inner">
-                    <strong>${averageProgress}%</strong>
-                    <span>Average</span>
+            <div class="lp-overview-main">
+                <div class="lp-overview-copy">
+                    <span class="lp-eyebrow">
+                        <i class="fa-solid fa-chart-line"></i>
+                        YOUR LEARNING JOURNEY
+                    </span>
+
+                    <h3>Keep growing, one goal at a time.</h3>
+
+                    <p>
+                        Track your achievements and stay consistent
+                        with your skill exchanges.
+                    </p>
+                </div>
+
+                <div class="lp-overall-progress">
+                    <div class="lp-progress-ring"
+                         style="--lp-progress:${averageProgress}%">
+                        <div class="lp-progress-ring-inner">
+                            <strong>${averageProgress}%</strong>
+                            <span>Average</span>
+                        </div>
+                    </div>
                 </div>
             </div>
-        </div>
-    </div>
 
-    <div class="lp-stat-grid">
-        <div class="lp-stat-card">
-            <div class="lp-stat-icon lp-icon-green">
-                <i class="fa-solid fa-bullseye"></i>
-            </div>
-            <div>
-                <strong>${completedGoalsTotal}/${totalGoals}</strong>
-                <span>Goals completed</span>
-            </div>
-        </div>
+            <div class="lp-stat-grid">
 
-        <div class="lp-stat-card">
-            <div class="lp-stat-icon lp-icon-purple">
-                <i class="fa-solid fa-book-open"></i>
-            </div>
-            <div>
-                <strong>${completedLogsTotal}/${totalLogs}</strong>
-                <span>Sessions completed</span>
+                <div class="lp-stat-card">
+                    <div class="lp-stat-icon lp-icon-blue">
+                        <i class="fa-solid fa-handshake"></i>
+                    </div>
+                    <div>
+                        <strong>${cards.length}</strong>
+                        <span>Active exchanges</span>
+                    </div>
+                </div>
+
+                <div class="lp-stat-card">
+                    <div class="lp-stat-icon lp-icon-green">
+                        <i class="fa-solid fa-bullseye"></i>
+                    </div>
+                    <div>
+                        <strong>${completedGoalsTotal}/${totalGoals}</strong>
+                        <span>Goals completed</span>
+                    </div>
+                </div>
+
+                <div class="lp-stat-card">
+                    <div class="lp-stat-icon lp-icon-purple">
+                        <i class="fa-solid fa-book-open"></i>
+                    </div>
+                    <div>
+                        <strong>${completedLogsTotal}/${totalLogs}</strong>
+                        <span>Sessions completed</span>
+                    </div>
+                </div>
+
             </div>
         </div>
-    </div>
-</div>
 
         <div class="lp-exchanges-heading">
             <div>
@@ -1857,7 +1875,7 @@ async function loadLearningProgress(swaps) {
 
                                     <h3>
                                         ${escapeHtml(swap.teachSkill || "Skill exchange")}
-                                        <span class="lp-exchange-arrow">â†”</span>
+                                        <span class="lp-exchange-arrow">↔</span>
                                         ${escapeHtml(swap.learnSkill || "Learning")}
                                     </h3>
 
@@ -1871,17 +1889,6 @@ async function loadLearningProgress(swaps) {
 
                         
 
-                        </div>
-
-                        <div class="lp-exchange-summary">
-                            <div>
-                                <span>Learning goals</span>
-                                <strong>${completedGoals} of ${goals.length} completed</strong>
-                            </div>
-                            <div>
-                                <span>Practice sessions</span>
-                                <strong>${completedLogs} of ${logs.length} completed</strong>
-                            </div>
                         </div>
 
                         <div class="lp-content-grid">
@@ -1899,7 +1906,9 @@ async function loadLearningProgress(swaps) {
                                         <p>Define what you want to achieve.</p>
                                     </div>
 
-
+                                    <span class="lp-panel-count">
+                                        ${completedGoals}/${goals.length}
+                                    </span>
                                 </div>
 
                                 <div class="lp-item-list">
@@ -1975,7 +1984,9 @@ async function loadLearningProgress(swaps) {
                                         <p>Record your practice activities.</p>
                                     </div>
 
-
+                                    <span class="lp-panel-count">
+                                        ${completedLogs}/${logs.length}
+                                    </span>
                                 </div>
 
 
@@ -2067,7 +2078,7 @@ async function loadLearningProgress(swaps) {
 
 
 /* ======================================================
-   LEARNING PROGRESS â€” FORM AND CHECKBOX ACTIONS
+   LEARNING PROGRESS — FORM AND CHECKBOX ACTIONS
 ====================================================== */
 
 function setupLearningProgressActions() {
@@ -2237,4 +2248,3 @@ async function refreshLearningProgressCard(swapId) {
 
     await loadLearningProgress(swaps);
 }
-
