@@ -5217,3 +5217,42 @@ body.light-theme .dashboard #activityContainer > div {
     background: var(--bg-inner) !important;
     color: var(--text-main) !important;
 }
+/* ==========================================
+   FINAL FIX: SUGGESTED MATCHES + RECENT ACTIVITY
+   ========================================== */
+
+/* Suggested Matches View button */
+.dashboard #matchesContainer .match-btn {
+    background: var(--bg-inner) !important;
+    color: var(--accent-blue) !important;
+    border: 1px solid var(--border-color) !important;
+}
+
+.dashboard #matchesContainer .match-btn:hover {
+    background: var(--bg-card) !important;
+    color: var(--accent-blue) !important;
+    border-color: var(--accent-blue) !important;
+}
+
+/* Recent Activity cards */
+.dashboard #activityContainer > div.activity-item {
+    background: var(--bg-inner) !important;
+    color: var(--text-main) !important;
+    border: 1px solid var(--border-color) !important;
+    border-radius: 12px;
+}
+
+/* Activity icon */
+.dashboard #activityContainer > div.activity-item > i {
+    color: var(--accent-blue) !important;
+    background: var(--bg-card) !important;
+}
+
+/* Activity text */
+.dashboard #activityContainer > div.activity-item > div {
+    color: var(--text-main) !important;
+}
+
+.dashboard #activityContainer > div.activity-item strong {
+    color: var(--text-main) !important;
+}

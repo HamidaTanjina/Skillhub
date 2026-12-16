@@ -1296,22 +1296,22 @@ const teachList =
                     </div>
 
 
-                    <button
-                        type="button"
-                        style="
-                            padding:7px 15px;
-                            border-radius:20px;
-                            border:
-                                1px solid #3b82f6;
-                            background:transparent;
-                            color:#60a5fa;
-                            cursor:pointer;
-                            font-size:13px;
-                            flex-shrink:0;
-                        "
-                    >
-                        View
-                    </button>
+   <button
+    type="button"
+    class="match-btn"
+    style="
+        padding:7px 15px;
+        border-radius:20px;
+        border:1px solid var(--border-color);
+        background:var(--bg-inner);
+        color:var(--accent-blue);
+        cursor:pointer;
+        font-size:13px;
+        flex-shrink:0;
+    "
+>
+    View
+</button>
 
                 `;
 
@@ -1530,17 +1530,16 @@ function renderRecentActivity(
 
                 container.innerHTML += `
 
-                    <div style="
-                        display:flex;
-                        align-items:center;
-                        gap:12px;
-                        padding:12px 0;
-                        border-bottom:
-                            1px solid
-                            var(--border-color,
-                            #1f2937);
-                    ">
-
+                   <div class="activity-item" style="
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:14px;
+    border:1px solid var(--border-color);
+    border-radius:12px;
+    background:var(--bg-inner);
+    color:var(--text-main);
+">
                         <i
                             class="
                                 fa-solid
@@ -1553,12 +1552,11 @@ function renderRecentActivity(
                         ></i>
 
 
-                        <div style="
-                            font-size:14px;
-                            color:
-                                var(--text-muted,
-                                #94a3b8);
-                        ">
+                       <div style="
+    min-width:0;
+    font-size:14px;
+    color:var(--text-main);
+">
 
                             Swap request with
 
