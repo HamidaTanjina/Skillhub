@@ -770,12 +770,24 @@ async function submitSkillQuiz() {
 
         const quizResult = data.result;
 
-        result.textContent =
-            `${data.message} Score: ${quizResult.correctAnswers}/${quizResult.totalQuestions} (${quizResult.percentage}%). Status: ${quizResult.status}.`;
+  result.textContent =
+    `${data.message} Score: ${quizResult.correctAnswers}/${quizResult.totalQuestions} (${quizResult.percentage}%). Status: ${quizResult.status}.`;
 
-        result.className = quizResult.passed
-            ? "quiz-result success"
-            : "quiz-result failure";
+result.className = quizResult.passed
+    ? "quiz-result success"
+    : "quiz-result failure";
+
+result.style.setProperty(
+    "color",
+    quizResult.passed ? "#166534" : "#991b1b",
+    "important"
+);
+
+result.style.setProperty(
+    "-webkit-text-fill-color",
+    quizResult.passed ? "#166534" : "#991b1b",
+    "important"
+);
 
         button.textContent = "Quiz Submitted";
 
