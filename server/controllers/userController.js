@@ -539,47 +539,18 @@ exports.getRecommendations = async (req, res) => {
             },
 
             // 5. Compare skill levels.
+
+            // 5. Compare teacher proficiency for matched skills.
             {
                 $set: {
-                    _levelScores: {
+                    _teachLevelScores: {
                         $map: {
-                            input: "$_matchedSkills",
+                            input: "$_teachMatch",
                             as: "skill",
                             in: {
                                 $let: {
                                     vars: {
-                                        mine: {
-                                            $convert: {
-                                                input: {
-                                                    $arrayElemAt: [{
-                                                        $map: {
-                                                            input: {
-                                                                $filter: {
-                                                                    input: {
-                                                                        $objectToArray: {
-                                                                            $literal: myLevels
-                                                                        }
-                                                                    },
-                                                                    as: "entry",
-                                                                    cond: {
-                                                                        $eq: [
-                                                                            "$$entry.k",
-                                                                            "$$skill"
-                                                                        ]
-                                                                    }
-                                                                }
-                                                            },
-                                                            as: "entry",
-                                                            in: "$$entry.v"
-                                                        }
-                                                    }, 0]
-                                                },
-                                                to: "double",
-                                                onError: null,
-                                                onNull: null
-                                            }
-                                        },
-                                        theirs: {
+                                        level: {
                                             $convert: {
                                                 input: {
                                                     $arrayElemAt: [{
@@ -618,33 +589,66 @@ exports.getRecommendations = async (req, res) => {
                                         $cond: [
                                             {
                                                 $and: [
-                                                    { $ne: ["$$mine", null] },
-                                                    { $ne: ["$$theirs", null] }
+                                                    { $gte: ["$$level", 1] },
+                                                    { $lte: ["$$level", 3] }
                                                 ]
                                             },
-                                            {
-                                                $subtract: [
-                                                    1,
-                                                    {
-                                                        $min: [
-                                                            {
-                                                                $divide: [
-                                                                    {
-                                                                        $abs: {
-                                                                            $subtract: [
-                                                                                "$$mine",
-                                                                                "$$theirs"
-                                                                            ]
+                                            { $divide: ["$$level", 3] },
+                                            null
+                                        ]
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    _learnLevelScores: {
+                        $map: {
+                            input: "$_learnMatch",
+                            as: "skill",
+                            in: {
+                                $let: {
+                                    vars: {
+                                        level: {
+                                            $convert: {
+                                                input: {
+                                                    $arrayElemAt: [{
+                                                        $map: {
+                                                            input: {
+                                                                $filter: {
+                                                                    input: {
+                                                                        $objectToArray: {
+                                                                            $literal: myLevels
                                                                         }
                                                                     },
-                                                                    2
-                                                                ]
+                                                                    as: "entry",
+                                                                    cond: {
+                                                                        $eq: [
+                                                                            "$$entry.k",
+                                                                            "$$skill"
+                                                                        ]
+                                                                    }
+                                                                }
                                                             },
-                                                            1
-                                                        ]
-                                                    }
+                                                            as: "entry",
+                                                            in: "$$entry.v"
+                                                        }
+                                                    }, 0]
+                                                },
+                                                to: "double",
+                                                onError: null,
+                                                onNull: null
+                                            }
+                                        }
+                                    },
+                                    in: {
+                                        $cond: [
+                                            {
+                                                $and: [
+                                                    { $gte: ["$$level", 1] },
+                                                    { $lte: ["$$level", 3] }
                                                 ]
                                             },
+                                            { $divide: ["$$level", 3] },
                                             null
                                         ]
                                     }
@@ -658,7 +662,12 @@ exports.getRecommendations = async (req, res) => {
                 $set: {
                     _validLevelScores: {
                         $filter: {
-                            input: "$_levelScores",
+                            input: {
+                                $concatArrays: [
+                                    "$_teachLevelScores",
+                                    "$_learnLevelScores"
+                                ]
+                            },
                             as: "value",
                             cond: { $ne: ["$$value", null] }
                         }
@@ -677,7 +686,7 @@ exports.getRecommendations = async (req, res) => {
                 }
             },
 
-            // 6. Compare years of experience.
+                      // 6. Compare years of experience.
             {
                 $set: {
                     _experienceScore: {
@@ -951,8 +960,10 @@ exports.getRecommendations = async (req, res) => {
                     "_categoryRatingScore",
                     "_ratingScore",
                     "_availabilityScore",
-                    "_preferenceScore"
-                ]
+                    "_preferenceScore",
+                   
+"_teachLevelScores",
+"_learnLevelScores"                ]
             },
 
             // 11. Return the same response structure as before.
