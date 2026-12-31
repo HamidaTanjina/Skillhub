@@ -1,19 +1,19 @@
-🌐 SkillHub – Skill Exchange and Peer Learning Platform
+## 🌐 SkillHub – Skill Exchange and Peer Learning Platform
 
-SkillHub is a web-based skill exchange and peer learning platform that connects people who want to share their knowledge and learn new skills through peer-to-peer collaboration.
+SkillHub is a web-based skill exchange platform that connects people who want to share their knowledge and learn new skills through peer-to-peer learning and skill exchange.
 
-Users can discover compatible learning partners, exchange skills, verify teaching abilities, schedule learning sessions and track their learning progress.
+Users can discover compatible learning partners, exchange skills, verify teaching abilities, schedule learning sessions, and track their learning progress.
 
-🌐 Live Demo
+## 🌐 Live Demo
 
 🚀 Visit SkillHub
 
-✨ Features
+## ✨ Features
 
 👤 User Management
 
 * User registration and authentication
-* Secure login using JWT and bcrypt
+* Secure authentication using JWT and bcrypt
 * User profile management
 * Teaching and learning skill management
 
@@ -78,7 +78,7 @@ Users can discover compatible learning partners, exchange skills, verify teachin
 * Dark and light mode
 * Responsive user interface
 
-🛠️ Technologies Used
+## 🛠️ Technologies Used
 
 Category	Technologies
 Frontend	HTML, CSS, JavaScript
@@ -92,29 +92,21 @@ Deployment	Vercel (Frontend), Render (Backend)
 
 1. Clone the repository:
 
-```bash
 git clone https://github.com/HamidaTanjina/Skillhub.git
-```
 
 2. Navigate to the project directory:
 
-```bash
 cd Skillhub
-```
 
 3. Install backend dependencies:
 
-```bash
 cd server
 npm install
-```
 
-4. Configure the required environment variables in a `.env` file.
-
+4. Configure the required environment variables in a .env file.
 5. Start the backend server using the configured npm start script.
-
 6. Open the frontend using a local development server.
 
+⸻
 
-
-### 🤝 Share Skills. Exchange Knowledge. Learn Together.
+🤝 Share Skills. Exchange Knowledge. Learn Together.
