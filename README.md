@@ -43,6 +43,13 @@ Users can discover compatible learning partners, exchange skills, verify teachin
 - GitHub repository submission as practical skill evidence
 - Verified teaching skills displayed on user profiles
 
+### 🛡️ Admin Dashboard
+
+- Overview of platform statistics and activities
+- Manage users by banning accounts and restoring access
+- View and handle skill exchange requests
+- Review, approve, or reject skill verification submissions
+
 ### 🤝 Skill Exchange Management
 
 - Send and receive skill exchange requests
