@@ -1,14 +1,18 @@
-## 🌐 SkillHub – Skill Exchange and Peer Learning Platform
+🌐 SkillHub
 
 SkillHub is a web-based skill exchange platform that connects people who want to share their knowledge and learn new skills through peer-to-peer learning and skill exchange.
 
 Users can discover compatible learning partners, exchange skills, verify teaching abilities, schedule learning sessions, and track their learning progress.
 
-## 🌐 Live Demo
+⸻
 
-🚀 Visit SkillHub
+🌐 Live Demo
 
-## ✨ Features
+🚀 Visit SkillHub – Live Website
+
+⸻
+
+✨ Features
 
 👤 User Management
 
@@ -78,7 +82,9 @@ Users can discover compatible learning partners, exchange skills, verify teachin
 * Dark and light mode
 * Responsive user interface
 
-## 🛠️ Technologies Used
+⸻
+
+🛠️ Technologies Used
 
 Category	Technologies
 Frontend	HTML, CSS, JavaScript
@@ -88,24 +94,40 @@ Real-Time Communication	Socket.IO
 Authentication	JWT, bcrypt
 Deployment	Vercel (Frontend), Render (Backend)
 
-## 🚀 Local Setup
+⸻
 
-1. Clone the repository:
+🚀 Local Setup
+
+1. Clone the repository
 
 git clone https://github.com/HamidaTanjina/Skillhub.git
 
-2. Navigate to the project directory:
+2. Navigate to the project directory
 
 cd Skillhub
 
-3. Install backend dependencies:
+3. Install backend dependencies
 
 cd server
 npm install
 
-4. Configure the required environment variables in a .env file.
-5. Start the backend server using the configured npm start script.
-6. Open the frontend using a local development server.
+4. Configure environment variables
+
+Create a .env file inside the server directory and add the required environment variables, including your MongoDB connection string and JWT secret.
+
+5. Start the backend server
+
+npm start
+
+6. Start the frontend
+
+Open the client folder using a local development server, such as the VS Code Live Server extension.
+
+⸻
+
+🎯 Project Goal
+
+SkillHub aims to make peer-to-peer learning more accessible by helping users find suitable learning partners, exchange knowledge, verify skills, and monitor their learning journey.
 
 ⸻
 
