@@ -38,7 +38,9 @@ Users can discover compatible learning partners, exchange skills, verify teachin
 
 - Skill-based quiz assessments
 - Automatic quiz scoring
-- 70% passing threshold for skill verification
+- 70% passing threshold for quiz-based verification
+- Certificate submission as skill evidence
+- GitHub repository submission as practical skill evidence
 - Verified teaching skills displayed on user profiles
 
 ### 🤝 Skill Exchange Management
