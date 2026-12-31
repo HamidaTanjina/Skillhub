@@ -480,3 +480,41 @@
         font-size: 26px;
     }
 }
+
+/* =========================================
+   LEARNING HISTORY - DARK THEME FIX
+========================================= */
+
+body:not(.light-theme) .history-content,
+body:not(.light-theme) .history-card {
+    background: #172235;
+    border-color: #334155;
+}
+
+body:not(.light-theme) .history-summary-card,
+body:not(.light-theme) .history-detail-section,
+body:not(.light-theme) .history-progress-section,
+body:not(.light-theme) .history-reviews {
+    background: #1e293b;
+    border-color: #334155;
+}
+
+body:not(.light-theme) .history-skill,
+body:not(.light-theme) .history-detail-item {
+    background: #172235;
+    border-color: #334155;
+}
+
+body:not(.light-theme) .history-content,
+body:not(.light-theme) .history-card {
+    color: #f8fafc;
+}
+
+body:not(.light-theme) .history-partner h3,
+body:not(.light-theme) .history-detail-section h4,
+body:not(.light-theme) .history-detail-item strong,
+body:not(.light-theme) .history-reviews h4,
+body:not(.light-theme) .history-review strong {
+    color: #f8fafc;
+}
+
