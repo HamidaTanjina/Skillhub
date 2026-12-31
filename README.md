@@ -1,5 +1,5 @@
 
-# 🌐 SkillHub – Skill Exchange and Peer Learning Platform
+# 🌐 SkillHub 
 
 **SkillHub** is a web-based skill exchange platform that connects people who want to share their knowledge and learn new skills through **peer-to-peer learning and skill exchange**.
 
